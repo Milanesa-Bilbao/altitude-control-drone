@@ -2,18 +2,18 @@
 This work presents the dynamic model of a specific drone, the discretization of the proposed controllers, and the implementation of a Kalman filter to observe two variables.
 # MSP DRON — Altitude Control & Discrete Kalman Observer
 
-Modelado, discretización, control en cascada y estimación de estados mediante filtro de Kalman discreto para el control de altitud (ascenso/descenso alrededor de *hover*) de un cuadricóptero en configuración **X** (`m = 0.953 kg`, `SOC = 60%`, `PWM_hover = 1288.59 µs`, saturación `±100 µs`).
+Modeling, discretization, cascade control, and discrete Kalman state estimation for altitude control (climb/descent around *hover*) of an **X**-configuration quadcopter (`m = 0.953 kg`, `SOC = 60%`, `PWM_hover = 1288.59 µs`, saturation `±100 µs`).
 
-## Etapas del proyecto
+## Project Stages
 
-1. **Etapa 1 — Modelado, linealización y discretización ZOH:** Modelo no lineal de **22 variables de estado** (corrientes y velocidades de 4 motores, batería LiPo 3S 1RC, posición, velocidad, actitud y velocidades angulares), linealización en *hover*, análisis del canal colectivo (`ΔPWM -> ΔT`) y discretización exacta por retenedor de orden cero (`T = 5 ms` para el canal colectivo).
-2. **Etapa 2 — Control en cascada y comparación temporal:** Lazo interno de velocidad de rotores (`PI`) y lazo externo de altitud (`PD` con filtro derivativo) ejecutados a `T = 0.01 s` (`100 Hz`). Comparación entre **control continuo**, **aproximación por Tustin** y **diseño directo discreto**, evaluados sobre la planta lineal, la planta no lineal de 22 estados, variación de masa (`+15%`) y retardo (`5 ms`).
-3. **Etapa 3 — Observador con filtro de Kalman discreto:** Estimador discreto (`T_s = 0.01 s`) para altura incremental y velocidad vertical a partir de medición barométrica ruidosa (BMP280) y velocidad colectiva de rotores, validado en lazo cerrado con el controlador en cascada frente a ruido, perturbaciones verticales y cambio de masa.
+1. **Stage 1 — Modeling, Linearization & ZOH Discretization:** 22-state nonlinear model (currents and speeds of 4 motors, 3S 1RC LiPo battery, position, velocity, attitude, and angular rates), linearization around *hover*, collective channel analysis (`ΔPWM -> ΔT`), and exact zero-order hold discretization (`T = 5 ms` for the collective channel).
+2. **Stage 2 — Cascade Control & Time-Domain Comparison:** Inner rotor-speed loop (`PI`) and outer altitude loop (`PD` with derivative filter) running at `T = 0.01 s` (`100 Hz`). Comparison across **continuous-time control**, **Tustin approximation**, and **direct discrete-time design**, evaluated on the linear plant, the 22-state nonlinear plant, a mass increase (`+15%`), and a transport delay (`5 ms`).
+3. **Stage 3 — Discrete Kalman Filter Observer:** Discrete estimator (`T_s = 0.01 s`) for incremental altitude and vertical velocity using noisy barometric measurements (BMP280) and collective rotor speed, validated in closed loop with the cascade controller under sensor noise, vertical disturbances, and mass variation.
 
-## Cómo ejecutar el código
+## How to Run the Code
 
-Requisitos: **MATLAB** y **Simulink** (con *Control System Toolbox* para diseño/análisis de sistemas lineales y discretos).
+Requirements: **MATLAB** and **Simulink** (with *Control System Toolbox* for linear and discrete system analysis/design).
 
-1. Abrí **MATLAB** y establecé como *Current Folder* la carpeta del proyecto (o de la etapa correspondiente) donde se encuentren los scripts `.m` y modelos `.slx`.
-2. Ejecutá primero los **scripts de inicialización** correspondientes a cada etapa para cargar parámetros, punto de operación y matrices en el *Workspace* (por ejemplo, los scripts de inicialización lineal y no lineal de la Etapa 1).
-3. Corré los **scripts principales de simulación/análisis** en MATLAB para generar las comparaciones y archivos `.mat`, o abrí los **archivos `.slx` en Simulink** y presioná **Run** (asegurándote de tener cargadas previamente las variables de inicialización).
+1. Open **MATLAB** and set the **Current Folder** to the project directory (or the corresponding stage folder) containing the `.m` scripts and `.slx` models.
+2. Run the **initialization scripts** for the corresponding stage first to load parameters, operating point, and matrices into the *Workspace* (for instance, the linear and nonlinear initialization scripts from Stage 1).
+3. Run the **main simulation/analysis scripts** in MATLAB to generate comparisons and `.mat` files, or open the **`.slx` models in Simulink** and click **Run** (making sure the initialization variables are loaded first).
